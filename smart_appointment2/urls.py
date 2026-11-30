@@ -15,9 +15,8 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
 from smart_appointment2.Views.ClinicViews import ClinicActions
-from smart_appointment2.Views.UserViews import UserActions
 from smart_appointment2.Views.DoctorViews import DoctorActions
 from smart_appointment2.Views.SpecialtyViews import SpecialtyActions
 from smart_appointment2.Views.ClinicServiceViews import ClinicServiceActions
@@ -27,11 +26,15 @@ from smart_appointment2.Views.ClinicDoctorsViews import ClinicDocActions
 from smart_appointment2.Views.TimeSlotViews import TimeSlotActions
 from smart_appointment2.Views.AppointmentViews import AppointmentActions
 from smart_appointment2.Views.PaymentViews import PayActions
+from smart_appointment2.Views.mainPage import renderMain
 from rest_framework.routers import DefaultRouter
+from .Url.user import urlpatterns as userURL
+
+
+
 
 router = DefaultRouter()
 router.register('clinic', ClinicActions, basename='clinic')
-router.register('user', UserActions, basename='user')
 router.register('doctor', DoctorActions, basename='doctor')
 router.register('specialty', SpecialtyActions, basename='specialty')
 router.register('clinicService', ClinicServiceActions, basename='clinicService')
@@ -44,6 +47,6 @@ router.register('paymentService', PayActions, basename='paymentService')
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    *router.urls,
-
+    path('user/', include(userURL)),
+    path('main/', renderMain, name='login')
 ]
