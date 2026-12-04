@@ -9,7 +9,7 @@ class UserFindMixin:
     lookup_param = "id"
     lookup_field = "username"
 
-    def userFindParam(self, request, lookup_param="id"):
+    def FindByParam(self, request, lookup_param="id"):
         self.lookup_param = lookup_param
         paramValue = request.query_params.get(self.lookup_param)
 
@@ -17,6 +17,7 @@ class UserFindMixin:
             raise ValidationError(
                 f"parameter {lookup_param} is required."
             )
+
 
         try:
             return self.model.objects.get(
@@ -27,7 +28,7 @@ class UserFindMixin:
                 f"user doesn't exist with this {self.lookup_param}"
             )
 
-    def userFindField(self, request, lookup_field="username"):
+    def FindByField(self, request, lookup_field="username"):
         self.lookup_field = lookup_field
         paramValue = request.data.get(self.lookup_field)
 
