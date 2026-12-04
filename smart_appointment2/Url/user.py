@@ -5,7 +5,7 @@ from django.urls import path
 
 urlpatterns = [
     path('create/', CreateUser.as_view(), name="createUser"),
-    path('get/', GetUser.as_view(), name="getUser"),
+    path('get/<int:id>/', GetUser.as_view(), name="getUser"),
     path('update/', UpdateUser.as_view(), name="updateUser"),
     path('delete/', DeleteUser.as_view(), name="deleteUser"),
 ]

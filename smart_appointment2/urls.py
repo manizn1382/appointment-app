@@ -26,7 +26,7 @@ from smart_appointment2.Views.ClinicDoctorsViews import ClinicDocActions
 from smart_appointment2.Views.TimeSlotViews import TimeSlotActions
 from smart_appointment2.Views.AppointmentViews import AppointmentActions
 from smart_appointment2.Views.PaymentViews import PayActions
-from smart_appointment2.Views.mainPage import renderMain
+from smart_appointment2.Views.UserViews import Login
 from rest_framework.routers import DefaultRouter
 from .Url.user import urlpatterns as userURL
 
@@ -48,5 +48,5 @@ router.register('paymentService', PayActions, basename='paymentService')
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('user/', include(userURL)),
-    path('main/', renderMain, name='login')
+    path('login/', Login.as_view(), name='login'),
 ]
