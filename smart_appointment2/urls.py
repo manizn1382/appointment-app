@@ -17,7 +17,6 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from smart_appointment2.Views.ClinicViews import ClinicActions
-from smart_appointment2.Views.DoctorViews import DoctorActions
 from smart_appointment2.Views.SpecialtyViews import SpecialtyActions
 from smart_appointment2.Views.ClinicServiceViews import ClinicServiceActions
 from smart_appointment2.Views.DoctorSpecialtyViews import DocSpecialtyActions
@@ -26,16 +25,15 @@ from smart_appointment2.Views.ClinicDoctorsViews import ClinicDocActions
 from smart_appointment2.Views.TimeSlotViews import TimeSlotActions
 from smart_appointment2.Views.AppointmentViews import AppointmentActions
 from smart_appointment2.Views.PaymentViews import PayActions
-from smart_appointment2.Views.UserViews import Login
+from smart_appointment2.Views.Token import Login
 from rest_framework.routers import DefaultRouter
 from .Url.user import urlpatterns as userURL
-
+from .Url.doctor import urlpatterns as doctorURL
 
 
 
 router = DefaultRouter()
 router.register('clinic', ClinicActions, basename='clinic')
-router.register('doctor', DoctorActions, basename='doctor')
 router.register('specialty', SpecialtyActions, basename='specialty')
 router.register('clinicService', ClinicServiceActions, basename='clinicService')
 router.register('doctorSpecialty', DocSpecialtyActions, basename='doctorSpecialty')
@@ -48,5 +46,6 @@ router.register('paymentService', PayActions, basename='paymentService')
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('user/', include(userURL)),
+    path('doctor/', include(doctorURL)),
     path('login/', Login.as_view(), name='login'),
 ]
