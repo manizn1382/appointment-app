@@ -3,7 +3,12 @@ from django.db import models
 
 class Role(models.Model):
 
-    name = models.CharField(max_length=256)
+    class RoleChoices(models.TextChoices):
+        DOCTOR = 'doctor', 'Doctor'
+        PATIENT = 'patient', 'Patient'
+        CLINIC_MANAGER = 'clinicManager', 'Clinic Manager'
+
+    name = models.CharField(max_length=256, choices=RoleChoices.choices)
     description = models.TextField()
 
     class Meta:
