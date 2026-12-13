@@ -8,7 +8,7 @@ class Role(models.Model):
         PATIENT = 'patient', 'Patient'
         CLINIC_MANAGER = 'clinicManager', 'Clinic Manager'
 
-    name = models.CharField(max_length=256, choices=RoleChoices.choices)
+    name = models.CharField(max_length=256, choices=RoleChoices.choices, unique=True)
     description = models.TextField()
 
     class Meta:

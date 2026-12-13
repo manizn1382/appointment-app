@@ -44,3 +44,35 @@ class DoctorGetSerializer(ModelSerializer):
             )
 
         return attrs
+
+
+class DoctorUpdateSerializer (ModelSerializer):
+
+    user_id = serializers.CharField(write_only=True)
+
+    class Meta:
+        model = Doctor
+        fields = ['bio', 'medicalLicense', 'user_id']
+
+
+    def validate(self, attrs):
+        License = attrs.get('medicalLicense')
+        user_id = attrs.get('user_id')
+
+        if not user_id or not License:
+            raise serializers.ValidationError(
+                'bio and License are required.'
+            )
+
+        return attrs
+
+    def update(self, instance, validated_data):
+
+        validated_data.pop('user_id')
+
+        for k, v in validated_data.items():
+            setattr(instance, k, v)
+
+        instance.save()
+
+        return instance

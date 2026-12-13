@@ -29,6 +29,7 @@ from smart_appointment2.Views.Token import Login
 from rest_framework.routers import DefaultRouter
 from .Url.user import urlpatterns as userURL
 from .Url.doctor import urlpatterns as doctorURL
+from .Url.role import urlPatterns as roleURL
 
 
 
@@ -47,5 +48,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('user/', include(userURL)),
     path('doctor/', include(doctorURL)),
+    path('role/', include(roleURL)),
     path('login/', Login.as_view(), name='login'),
 ]
