@@ -8,4 +8,4 @@ class UserRole(models.Model):
     role = models.ForeignKey(Role, on_delete=models.CASCADE, related_name='role')
 
     class Meta:
-        db_table = "userPermissions"
+        db_table = "userRole"

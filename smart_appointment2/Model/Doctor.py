@@ -14,6 +14,7 @@ class Doctor(TimeModel):
     medicalLicense = models.CharField(max_length=255, unique=True)
     specialties = models.ManyToManyField(Specialty, through=DoctorSpecialty, related_name="doctors")
     clinics = models.ManyToManyField(Clinic, through=ClinicDoctors, related_name="doctors")
+    is_active = models.BooleanField(default=True)
 
     class Meta:
         db_table = "Doctor"
