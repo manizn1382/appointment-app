@@ -7,7 +7,7 @@ from rest_framework.exceptions import ValidationError
 
 class RoleFindMixin:
 
-    model = Role
+    Role_model = Role
     lookup_param = "id"
     lookup_field = "name"
 
@@ -22,7 +22,7 @@ class RoleFindMixin:
 
 
         try:
-            return self.model.objects.get(
+            return self.Role_model.objects.get(
                 **{self.lookup_param: paramValue}
             )
         except:
@@ -40,7 +40,7 @@ class RoleFindMixin:
             )
 
         try:
-            return self.model.objects.get(
+            return self.Role_model.objects.get(
                 **{self.lookup_field: paramValue}
             )
         except:

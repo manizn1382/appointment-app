@@ -3,6 +3,7 @@ from smart_appointment2.Model.Doctor import Doctor
 from rest_framework import serializers
 from smart_appointment2.Serializer.User import UserSerializer
 from smart_appointment2.Model.Profile import User
+from smart_appointment2.Model.Role import Role
 
 
 class DoctorCreateSerializer(ModelSerializer):
@@ -19,7 +20,15 @@ class DoctorCreateSerializer(ModelSerializer):
                 "medicalLicense are required."
             )
 
+        try:
+            Role.objects.get(name=Role.RoleChoices.DOCTOR)
+        except Role.DoesNotExist:
+            raise serializers.ValidationError(
+                "Doctor Role Doesn't exist"
+            )
+
         return attrs
+
 
 
 class DoctorGetSerializer(ModelSerializer):
@@ -43,6 +52,13 @@ class DoctorGetSerializer(ModelSerializer):
                 f"user with this id: {user_id} doesn't exist"
             )
 
+        try:
+            Role.objects.get(name=Role.RoleChoices.DOCTOR)
+        except Role.DoesNotExist:
+            raise serializers.ValidationError(
+                "Doctor Role Doesn't exist"
+            )
+
         return attrs
 
 
@@ -62,6 +78,13 @@ class DoctorUpdateSerializer (ModelSerializer):
         if not user_id or not License:
             raise serializers.ValidationError(
                 'bio and License are required.'
+            )
+
+        try:
+            Role.objects.get(name=Role.RoleChoices.DOCTOR)
+        except Role.DoesNotExist:
+            raise serializers.ValidationError(
+                "Doctor Role Doesn't exist"
             )
 
         return attrs
