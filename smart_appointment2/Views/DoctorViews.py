@@ -8,8 +8,6 @@ from rest_framework.response import Response
 from smart_appointment2.Mixin.DoctorMixin import DoctorFindMixin
 from smart_appointment2.Mixin.UserRoleMixin import UserRoleMixin
 from smart_appointment2.Model.Role import Role
-from django.db import transaction
-from django.db import connection
 
 
 class GetDoctor(RetrieveAPIView):
@@ -53,7 +51,6 @@ class DeleteDoctor(UserRoleMixin, DoctorFindMixin, DestroyAPIView):
 
 
     def destroy(self, request, *args, **kwargs):
-        print(DeleteDoctor.mro())
         doctor = self.get_object()
         self.deleteRole(Role.RoleChoices.DOCTOR, doctor.user_id)
         return Response({"message": "doctor deleted successfully"}, status=status.HTTP_200_OK)

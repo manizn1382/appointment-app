@@ -16,7 +16,6 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-from smart_appointment2.Views.ClinicViews import ClinicActions
 from smart_appointment2.Views.SpecialtyViews import SpecialtyActions
 from smart_appointment2.Views.ClinicServiceViews import ClinicServiceActions
 from smart_appointment2.Views.DoctorSpecialtyViews import DocSpecialtyActions
@@ -30,11 +29,11 @@ from rest_framework.routers import DefaultRouter
 from .Url.user import urlpatterns as userURL
 from .Url.doctor import urlpatterns as doctorURL
 from .Url.role import urlPatterns as roleURL
+from .Url.clinic import urlPatterns as clinicURL
 
 
 
 router = DefaultRouter()
-router.register('clinic', ClinicActions, basename='clinic')
 router.register('specialty', SpecialtyActions, basename='specialty')
 router.register('clinicService', ClinicServiceActions, basename='clinicService')
 router.register('doctorSpecialty', DocSpecialtyActions, basename='doctorSpecialty')
@@ -49,5 +48,7 @@ urlpatterns = [
     path('user/', include(userURL)),
     path('doctor/', include(doctorURL)),
     path('role/', include(roleURL)),
+    path('clinic/', include(clinicURL)),
     path('login/', Login.as_view(), name='login'),
+
 ]
