@@ -8,6 +8,13 @@ class ClinicCreateSerializer(ModelSerializer):
         fields = ['name', 'address', 'phoneNumber']
 
 
+class ClinicGetSerializer(ModelSerializer):
+    class Meta:
+        model = Clinic
+        fields = ['name', 'address', 'phoneNumber']
+
+
+
 class ClinicUpdateSerializer(ModelSerializer):
 
     class Meta:

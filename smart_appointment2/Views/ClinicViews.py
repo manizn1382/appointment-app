@@ -1,5 +1,5 @@
-from smart_appointment2.Serializer.Clinic import ClinicCreateSerializer, ClinicUpdateSerializer
-from rest_framework.generics import CreateAPIView, DestroyAPIView, UpdateAPIView
+from smart_appointment2.Serializer.Clinic import ClinicGetSerializer, ClinicCreateSerializer, ClinicUpdateSerializer
+from rest_framework.generics import ListAPIView, CreateAPIView, DestroyAPIView, UpdateAPIView, RetrieveAPIView
 from rest_framework.permissions import IsAuthenticated, IsAdminUser
 from smart_appointment2.Permissions.User import IsAdminOrOwner
 from smart_appointment2.Mixin.ClinicMixin import ClinicFindMixin
@@ -42,3 +42,19 @@ class UpdateClinic(ClinicFindMixin, UpdateAPIView):
         clinic = self.FindByField(self.request, "id")
         self.check_object_permissions(self.request, clinic)
         return clinic
+
+
+class GetClinic(RetrieveAPIView):
+    serializer_class = ClinicGetSerializer
+    permission_classes = [IsAuthenticated]
+    queryset = Clinic.objects.all()
+    lookup_field = "id"
+
+
+class GetListClinic(ListAPIView):
+    permission_classes = [IsAuthenticated]
+    serializer_class = ClinicGetSerializer
+    queryset = Clinic.objects.all()
+
+
+
