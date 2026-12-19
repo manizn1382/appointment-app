@@ -2,8 +2,8 @@ from rest_framework.serializers import ModelSerializer
 from smart_appointment2.Model.Specialty import Specialty
 
 
-class SpecialtySerializer(ModelSerializer):
+class SpecialtyCreateSerializer(ModelSerializer):
 
     class Meta:
         model = Specialty
-        fields = '__all__'
+        fields = ['name', 'description']
